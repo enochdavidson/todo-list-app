@@ -6,23 +6,20 @@ interface TodoFormProps {
 }
 function TodoForm({ handleAdd }: TodoFormProps) {
   const [text, setText] = useState("");
+  const [priority, setPriority] = useState<Priority>("medium");
 
   const onChangeText = (event: React.ChangeEvent<HTMLInputElement>) => {
     setText(event.target.value);
-    console.log("on change");
   };
 
   const submitForm = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (text != "") {
-      handleAdd(createTodo(text));
+    if (text.trim() !== "") {
+      handleAdd(createTodo(text, priority));
       setText("");
-    } else {
-      alert("Todo text is empty");
+      setPriority("medium");
     }
   };
-
-  console.log("Form rendered");
 
   return (
     <form className="todo-form" onSubmit={submitForm}>
@@ -33,9 +30,20 @@ function TodoForm({ handleAdd }: TodoFormProps) {
         id="todo-content"
         value={text}
         onChange={onChangeText}
+        placeholder="Add a new task..."
       />
+      <select
+        className="priority-select-form"
+        value={priority}
+        onChange={(e) => setPriority(e.target.value as Priority)}
+        aria-label="Select priority"
+      >
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
       <button className="todo-add-button" type="submit">
-        ADD
+        + Add
       </button>
     </form>
   );

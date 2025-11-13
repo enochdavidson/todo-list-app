@@ -4,12 +4,16 @@ interface Props {
   items: Todo[];
   handleRemove: (id: number) => void;
   toggleComplete: (id: number) => void;
+  handleEdit: (id: number, text: string) => void;
+  handlePriorityChange: (id: number, priority: Priority) => void;
 }
 
 export default function TodoList({
   items,
   handleRemove,
   toggleComplete,
+  handleEdit,
+  handlePriorityChange,
 }: Props) {
   return (
     <div className="todo-list">
@@ -19,6 +23,8 @@ export default function TodoList({
           todo={item}
           handleRemove={handleRemove}
           toggleComplete={toggleComplete}
+          handleEdit={handleEdit}
+          handlePriorityChange={handlePriorityChange}
         />
       ))}
     </div>
